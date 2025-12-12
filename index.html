@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliSwing - AI-Powered Golf Swing Analysis | CS566</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Hero background overlay */
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(5, 46, 22, 0.85) 0%, rgba(16, 185, 129, 0.3) 100%);
+        }
+        
+        /* Card hover effect */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Gallery image placeholder */
+        .gallery-placeholder {
+            background: linear-gradient(135deg, #f5f5f4 0%, #e7e5e4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 250px;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-gray-900">
+    
+    <section class="relative min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat" style="background-image: url('https://images.unsplash.com/photo-1535131749006-b7f58c99034b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="mb-6">
+                <span class="text-2xl sm:text-3xl md:text-4xl text-green-300 font-semibold tracking-wider uppercase">IntelliSwing</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                AI-Powered Golf Swing Analysis
+            </h1>
+            <p class="text-xl sm:text-2xl md:text-3xl text-green-200 mb-10 font-light">
+                Temporal Event Detection & Spatial Skeletal Alignment
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="https://github.com/JoeTufano22/IntelliSwing" target="_blank" rel="noopener noreferrer" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-4 px-8 rounded-lg shadow-lg transition-all duration-300 flex items-center gap-2 text-lg">
+                    <i class="fas fa-code"></i>
+                    View Code
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <section id="motivation" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl font-bold text-emerald-900 mb-12 text-center">
+                <i class="fas fa-lightbulb mr-3"></i>
+                Motivation
+            </h2>
+            
+            <div class="space-y-8">
+                <div class="bg-stone-100 rounded-xl p-8 shadow-md">
+                    <p class="text-lg leading-relaxed text-gray-700 mb-4">
+                        Golf is an incredibly difficult game with numerous factors affecting success. Without expensive training or years of trial and error, identifying swing flaws can be nearly impossible. IntelliSwing addresses this by providing an accessible, AI-powered solution that analyzes golf swings using computer vision, giving users immediate feedback to improve their game.
+                    </p>
+                    <p class="text-lg leading-relaxed text-gray-700">
+                        The project was born from personal experience—struggling to identify swing issues without expert guidance. Existing solutions like GolfFix AI provide comprehensive analysis, but IntelliSwing aims to offer a more focused, dual-model approach that combines temporal event detection with spatial skeletal alignment for deeper insights into swing mechanics.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="approach" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-stone-50 to-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-emerald-900 mb-12 text-center">
+                <i class="fas fa-cogs mr-3"></i>
+                Approach
+            </h2>
+            
+            <div class="mb-8 bg-white rounded-xl shadow-lg p-8 md:p-10 card-hover">
+                <p class="text-lg leading-relaxed text-gray-700 mb-6">
+                    IntelliSwing uses <strong class="text-emerald-900">GolfDB</strong>, a dataset of 1000+ professional golf videos. The project employs a dual-model architecture to analyze swings from both temporal and spatial perspectives, providing comprehensive feedback on swing quality.
+                </p>
+                <p class="text-lg leading-relaxed text-gray-700 mb-8">
+                    The approach evolved from an initial plan for in-game, context-dependent analysis to a swing-first methodology that focuses on fundamental mechanics before considering situational factors. This shift allows for more precise analysis and clearer improvement recommendations.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                    <div class="bg-stone-50 rounded-lg overflow-hidden">
+                        <div class="bg-emerald-900 text-white px-4 py-2">
+                            <h4 class="font-semibold flex items-center">
+                                <i class="fas fa-clock mr-2"></i>
+                                Temporal Event Detection
+                            </h4>
+                        </div>
+                        <img src="media/temporal_analysis.png" alt="Temporal event detection showing swing frames and probability graph" class="w-full h-auto object-cover">
+                        <p class="p-4 text-sm text-gray-600">
+                            SwingNet analyzes video frames to detect eight key swing events (Address, Toe-up, Top, Impact, etc.) with probability distributions over time.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-stone-50 rounded-lg overflow-hidden">
+                        <div class="bg-emerald-900 text-white px-4 py-2">
+                            <h4 class="font-semibold flex items-center">
+                                <i class="fas fa-project-diagram mr-2"></i>
+                                Spatial Skeletal Analysis
+                            </h4>
+                        </div>
+                        <img src="media/spatial_analysis.png" alt="MediaPipe skeletal overlay on golfer showing pose landmarks" class="w-full h-auto object-cover">
+                        <p class="p-4 text-sm text-gray-600">
+                            MediaPipe Pose Landmarker projects a 2D skeleton onto the golfer, tracking joint positions and body posture throughout the swing.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-12">
+                <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 card-hover">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-emerald-900 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold mr-4">
+                            1
+                        </div>
+                        <h3 class="text-3xl font-bold text-emerald-900">
+                            Temporal Analysis: SwingNet & MobileNetV2
+                        </h3>
+                    </div>
+                    <div class="ml-16">
+                        <p class="text-lg leading-relaxed text-gray-700 mb-4">
+                            Built on <strong class="text-emerald-900">SwingNet</strong>, a deep learning architecture specifically designed for golf swing classification. The system uses <strong class="text-emerald-900">MobileNetV2</strong>'s CNN to analyze each frame at a compressed 160×160 feature space, extracting spatial features including body posture, club motion, and limb movement. These features are processed through SwingNet's temporal modeling layers to detect timestamps for eight key swing events: Address, Toe-up, Mid-backswing, Top, Mid-downswing, Impact, Mid-follow-through, and Finish.
+                        </p>
+                        <div class="flex flex-wrap gap-3 mt-6">
+                            <span class="bg-green-100 text-emerald-900 px-4 py-2 rounded-full text-sm font-medium">
+                                <i class="fas fa-clock mr-2"></i>Temporal Detection
+                            </span>
+                            <span class="bg-green-100 text-emerald-900 px-4 py-2 rounded-full text-sm font-medium">
+                                <i class="fas fa-brain mr-2"></i>MobileNetV2
+                            </span>
+                            <span class="bg-green-100 text-emerald-900 px-4 py-2 rounded-full text-sm font-medium">
+                                <i class="fas fa-video mr-2"></i>160×160 Feature Space
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 card-hover">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-emerald-900 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold mr-4">
+                            2
+                        </div>
+                        <h3 class="text-3xl font-bold text-emerald-900">
+                            Spatial Analysis: MediaPipe Pose Landmarker
+                        </h3>
+                    </div>
+                    <div class="ml-16">
+                        <p class="text-lg leading-relaxed text-gray-700 mb-4">
+                            A complementary model utilizing Google's <strong class="text-emerald-900">MediaPipe Pose Landmarker</strong> projects a 2D skeleton onto the golfer. By calculating the 'Pro Average' skeleton at specific events (like Impact) from GolfDB data, the system measures Euclidean distances between the user's limb positions and professional averages to determine kinematic quality and identify specific areas for improvement.
+                        </p>
+                        <div class="flex flex-wrap gap-3 mt-6">
+                            <span class="bg-green-100 text-emerald-900 px-4 py-2 rounded-full text-sm font-medium">
+                                <i class="fas fa-project-diagram mr-2"></i>MediaPipe
+                            </span>
+                            <span class="bg-green-100 text-emerald-900 px-4 py-2 rounded-full text-sm font-medium">
+                                <i class="fas fa-ruler-combined mr-2"></i>Skeletal Alignment
+                            </span>
+                            <span class="bg-green-100 text-emerald-900 px-4 py-2 rounded-full text-sm font-medium">
+                                <i class="fas fa-chart-line mr-2"></i>Kinematic Analysis
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="technical" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-emerald-900 mb-12 text-center">
+                <i class="fas fa-microscope mr-3"></i>
+                Technical Deep Dive
+            </h2>
+
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 mb-8 card-hover">
+                <h3 class="text-2xl font-bold text-emerald-900 mb-4 flex items-center">
+                    <i class="fas fa-project-diagram mr-3"></i>
+                    Core Pipeline
+                </h3>
+                <p class="text-lg leading-relaxed text-gray-700">
+                    Input video is processed through MediaPipe Pose to extract 33 landmarks per frame. The temporal model (EventDetector: MobileNetV2 backbone + LSTM) detects 8 swing events and computes tempo scoring. The spatial model (LSTM-based skeleton autoencoder) evaluates pose quality via reconstruction error. Results are combined to produce overall scoring and personalized improvement tips.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 card-hover">
+                    <h3 class="text-2xl font-bold text-emerald-900 mb-4 flex items-center">
+                        <i class="fas fa-clock mr-3"></i>
+                        Temporal Model
+                    </h3>
+                    <p class="text-gray-700 mb-4">
+                        The EventDetector uses MobileNetV2 features fed into an LSTM network, trained on GolfDB event labels. Professional tempo statistics (inter-event means and standard deviations from GolfDB) are used to compute z-scores per interval with lenient decay.
+                    </p>
+                    <p class="text-gray-700 mb-4">
+                        Weighted intervals emphasize downswing and impact phases. The model outputs a tempo score (0–100) and per-interval timing gaps, identifying where the swing deviates from professional timing patterns.
+                    </p>
+                    <div class="bg-green-50 rounded-lg p-4 mt-4">
+                        <p class="text-sm text-gray-700">
+                            <strong>Output:</strong> Tempo score (0–100) and frame-by-frame timing gaps for each swing phase
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 card-hover">
+                    <h3 class="text-2xl font-bold text-emerald-900 mb-4 flex items-center">
+                        <i class="fas fa-project-diagram mr-3"></i>
+                        Spatial Model
+                    </h3>
+                    <p class="text-gray-700 mb-4">
+                        The SkeletonAutoencoder uses a 1D CNN + LSTM encoder/decoder architecture operating on normalized MediaPipe landmarks. Landmarks are hip-centered and scale-normalized by shoulder–hip distance per frame.
+                    </p>
+                    <p class="text-gray-700 mb-4">
+                        Reconstruction error is mapped to a spatial score via percentile mapping from the training distribution. Per-landmark errors identify top problem areas, generalized to regions: Hand/Arm, Arm/Shoulder, Hips/Pelvis, and Lower Body/Leg.
+                    </p>
+                    <div class="bg-green-50 rounded-lg p-4 mt-4">
+                        <p class="text-sm text-gray-700">
+                            <strong>Output:</strong> Spatial score (0–100) and region-specific deviation analysis
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 mb-8 card-hover">
+                <h3 class="text-2xl font-bold text-emerald-900 mb-4 flex items-center">
+                    <i class="fas fa-lightbulb mr-3"></i>
+                    Per-Landmark & Stage Insights
+                </h3>
+                <p class="text-lg leading-relaxed text-gray-700 mb-4">
+                    The system provides per-interval tempo gaps (frames vs. professional average) and identifies top-N landmark deviations. Improvement tips combine the weakest tempo transition with the primary spatial issue, specifying both the generalized region and exact landmark in parentheses.
+                </p>
+                <div class="bg-stone-50 rounded-lg p-6 mt-4">
+                    <h4 class="font-semibold text-emerald-900 mb-3">Example Output:</h4>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-emerald-900 mr-2 mt-1"></i>
+                            <span><strong>Tempo Gap:</strong> Mid-backswing → Top transition is 40 frames slower than professional average</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-emerald-900 mr-2 mt-1"></i>
+                            <span><strong>Spatial Issue:</strong> Hand/Arm region (Right Wrist) deviates significantly at Impact</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-emerald-900 mr-2 mt-1"></i>
+                            <span><strong>Combined Tip:</strong> Focus on accelerating the backswing-to-top transition while maintaining proper wrist position through impact</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 mb-8 card-hover">
+                <h3 class="text-2xl font-bold text-emerald-900 mb-4 flex items-center">
+                    <i class="fas fa-database mr-3"></i>
+                    Data & Training
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-emerald-900 mb-3">Dataset</h4>
+                        <p class="text-gray-700 mb-4">
+                            GolfDB provides temporal event labels and professional tempo statistics. Skeletons are extracted using MediaPipe Pose and normalized (hip-centered, scale-normalized by shoulder–hip distance).
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-emerald-900 mb-3">Training Configuration</h4>
+                        <p class="text-gray-700 mb-4">
+                            The autoencoder is trained with Adam optimizer and ReduceLROnPlateau learning rate scheduling. Model checkpoints are saved in the <code class="bg-stone-100 px-2 py-1 rounded text-sm">models/</code> directory.
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 rounded-lg p-4 mt-4">
+                    <p class="text-sm text-gray-700">
+                        <strong>Preprocessing:</strong> External ffmpeg recommended for video preprocessing including orientation correction, FPS normalization, and padding to square aspect ratio.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 mb-8 card-hover">
+                <h3 class="text-2xl font-bold text-emerald-900 mb-4 flex items-center">
+                    <i class="fas fa-chart-bar mr-3"></i>
+                    Scoring Scales
+                </h3>
+                <p class="text-lg leading-relaxed text-gray-700 mb-6">
+                    Both tempo and spatial scores are mapped to a 0–100 scale. The combined score is the average of both metrics. Qualitative performance bands are defined as follows:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <div class="bg-green-100 rounded-lg p-4 text-center border-2 border-green-500">
+                        <div class="text-3xl font-bold text-emerald-900 mb-2">≥80</div>
+                        <p class="font-semibold text-emerald-900">Excellent</p>
+                    </div>
+                    <div class="bg-green-50 rounded-lg p-4 text-center border-2 border-green-300">
+                        <div class="text-3xl font-bold text-emerald-800 mb-2">≥70</div>
+                        <p class="font-semibold text-emerald-800">Good</p>
+                    </div>
+                    <div class="bg-yellow-50 rounded-lg p-4 text-center border-2 border-yellow-300">
+                        <div class="text-3xl font-bold text-yellow-800 mb-2">≥60</div>
+                        <p class="font-semibold text-yellow-800">Fair</p>
+                    </div>
+                    <div class="bg-orange-50 rounded-lg p-4 text-center border-2 border-orange-300">
+                        <div class="text-3xl font-bold text-orange-800 mb-2">≥40</div>
+                        <p class="font-semibold text-orange-800">Below Average</p>
+                    </div>
+                    <div class="bg-red-50 rounded-lg p-4 text-center border-2 border-red-300">
+                        <div class="text-3xl font-bold text-red-800 mb-2">&lt;40</div>
+                        <p class="font-semibold text-red-800">Poor</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 card-hover">
+                <h3 class="text-2xl font-bold text-emerald-900 mb-4 flex items-center">
+                    <i class="fas fa-box mr-3"></i>
+                    Dependencies & Environment
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-emerald-900 mb-3">Core Dependencies</h4>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                <span>PyTorch</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                <span>OpenCV</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                <span>MediaPipe</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                <span>NumPy / Pandas</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-emerald-900 mb-3">External Tools</h4>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-info-circle text-blue-500 mr-2 mt-1"></i>
+                                <span>ffmpeg (recommended for preprocessing)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-exclamation-triangle text-yellow-500 mr-2 mt-1"></i>
+                                <span>MediaPipe/tqdm availability depends on environment</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="implementation" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-emerald-900 mb-12 text-center">
+                <i class="fas fa-code mr-3"></i>
+                Implementation
+            </h2>
+            
+            <div class="bg-stone-100 rounded-xl p-8 shadow-md">
+                <div class="flex items-center mb-6">
+                    <i class="fas fa-check-circle text-green-500 text-2xl mr-4"></i>
+                    <h3 class="text-2xl font-bold text-emerald-900">Project Complete</h3>
+                </div>
+                <p class="text-lg leading-relaxed text-gray-700 mb-8">
+                    IntelliSwing is fully implemented with both temporal and spatial analysis models operational. The system processes golf swing videos, detects key swing events, evaluates pose quality, and provides comprehensive feedback to users.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-white rounded-lg p-6">
+                        <h4 class="text-xl font-semibold text-emerald-900 mb-4 flex items-center">
+                            <i class="fas fa-clock mr-2"></i>
+                            Temporal Model
+                        </h4>
+                        <ul class="space-y-2 text-gray-700 mb-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>EventDetector with MobileNetV2 backbone + LSTM</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>Eight swing event detection (Address, Toe-up, Top, Impact, etc.)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>Tempo scoring with z-score calculation per interval</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>Weighted intervals emphasizing downswing and impact</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>Per-interval timing gap analysis</span>
+                            </li>
+                        </ul>
+                        <div class="mt-4 bg-stone-50 rounded-lg overflow-hidden">
+                            <img src="media/temporal_swing.png" alt="Temporal swing analysis visualization" class="w-full h-auto object-cover">
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg p-6">
+                        <h4 class="text-xl font-semibold text-emerald-900 mb-4 flex items-center">
+                            <i class="fas fa-project-diagram mr-2"></i>
+                            Spatial Model
+                        </h4>
+                        <ul class="space-y-2 text-gray-700 mb-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>SkeletonAutoencoder (1D CNN + LSTM encoder/decoder)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>MediaPipe Pose extraction (33 landmarks per frame)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>Hip-centered, scale-normalized landmark processing</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>Reconstruction error-based spatial scoring</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>Per-landmark deviation identification and region grouping</span>
+                            </li>
+                        </ul>
+                        <div class="mt-4 bg-stone-50 rounded-lg overflow-hidden">
+                            <img src="media/media_pipe_skeleton.png" alt="MediaPipe skeleton overlay visualization" class="w-full h-auto object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 border-l-4 border-green-500 rounded-lg p-6">
+                    <h4 class="text-xl font-semibold text-emerald-900 mb-3">Additional Features:</h4>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                            <span>Combined scoring system (temporal + spatial average)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                            <span>Personalized improvement tips combining tempo gaps and spatial issues</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                            <span>OpenCV-based video player with pose overlay and live stage labels</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                            <span>Qualitative performance bands (Excellent, Good, Fair, Below Average, Poor)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="results" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-stone-50 to-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-emerald-900 mb-12 text-center">
+                <i class="fas fa-chart-line mr-3"></i>
+                Problems & Results
+            </h2>
+
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 mb-12 card-hover">
+                <h3 class="text-3xl font-bold text-emerald-900 mb-6 flex items-center">
+                    <i class="fas fa-exclamation-triangle text-yellow-500 mr-3"></i>
+                    Challenges Encountered
+                </h3>
+                
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 rounded-lg p-6 mb-6">
+                    <h4 class="text-xl font-bold text-yellow-900 mb-3">Defining Swing Quality Metrics</h4>
+                    <p class="text-gray-700 leading-relaxed">
+                        One of the primary challenges has been establishing quantitative metrics for swing quality. The ambiguity of what constitutes a "good" golf swing makes it difficult to create definitive quality measures. The initial temporal consistency metric focuses on tempo but doesn't capture whether the swing mechanics themselves are fundamentally sound.
+                    </p>
+                </div>
+
+                <div class="bg-green-50 border-l-4 border-green-500 rounded-lg p-6">
+                    <h4 class="text-xl font-bold text-emerald-900 mb-3">Solution: Dual-Model Architecture</h4>
+                    <p class="text-gray-700 leading-relaxed">
+                        To address this limitation, the project evolved from a single-model approach to a dual-model system. The spatial analysis model using MediaPipe will provide kinematic quality assessment independent of timing, allowing the system to evaluate both tempo and form. This complementary approach provides multiple axes of improvement and more comprehensive feedback.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 mb-12 card-hover">
+                <h3 class="text-3xl font-bold text-emerald-900 mb-6 flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    Preliminary Results
+                </h3>
+                
+                <p class="text-lg leading-relaxed text-gray-700 mb-6">
+                    The temporal analysis model successfully detects swing events and generates consistency scores. Below is a sample analysis showing how a user's swing timing compares to professional averages across different swing phases:
+                </p>
+
+                <div class="overflow-x-auto mb-6">
+                    <table class="w-full border-collapse">
+                        <thead>
+                            <tr class="bg-emerald-900 text-white">
+                                <th class="border border-emerald-700 px-4 py-3 text-left font-semibold">Interval</th>
+                                <th class="border border-emerald-700 px-4 py-3 text-center font-semibold">Frames</th>
+                                <th class="border border-emerald-700 px-4 py-3 text-center font-semibold">Pro Avg</th>
+                                <th class="border border-emerald-700 px-4 py-3 text-center font-semibold">Score</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-700">
+                            <tr class="hover:bg-green-50">
+                                <td class="border border-emerald-200 px-4 py-3 font-medium">Address → Toe-up</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">50</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">32.5</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">
+                                    <span class="inline-block bg-green-100 text-emerald-900 px-3 py-1 rounded-full text-sm font-semibold">68.8</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-green-50 bg-stone-50">
+                                <td class="border border-emerald-200 px-4 py-3 font-medium">Toe-up → Mid-backswing</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">10</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">11.5</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">
+                                    <span class="inline-block bg-green-200 text-emerald-900 px-3 py-1 rounded-full text-sm font-semibold">91.7</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-green-50">
+                                <td class="border border-emerald-200 px-4 py-3 font-medium">Mid-backswing → Top</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">60</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">19.6</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">
+                                    <span class="inline-block bg-red-100 text-red-900 px-3 py-1 rounded-full text-sm font-semibold">24.7</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-green-50 bg-stone-50">
+                                <td class="border border-emerald-200 px-4 py-3 font-medium">Top → Mid-downswing</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">15</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">10.1</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">
+                                    <span class="inline-block bg-green-100 text-emerald-900 px-3 py-1 rounded-full text-sm font-semibold">70.4</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-green-50">
+                                <td class="border border-emerald-200 px-4 py-3 font-medium">Mid-downswing → Impact</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">13</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">7.8</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">
+                                    <span class="inline-block bg-green-100 text-emerald-900 px-3 py-1 rounded-full text-sm font-semibold">59.8</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-green-50 bg-stone-50">
+                                <td class="border border-emerald-200 px-4 py-3 font-medium">Impact → Mid-follow-through</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">9</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">5.4</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">
+                                    <span class="inline-block bg-green-100 text-emerald-900 px-3 py-1 rounded-full text-sm font-semibold">64.2</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-green-50">
+                                <td class="border border-emerald-200 px-4 py-3 font-medium">Mid-follow-through → Finish</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">57</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">40.5</td>
+                                <td class="border border-emerald-200 px-4 py-3 text-center">
+                                    <span class="inline-block bg-green-100 text-emerald-900 px-3 py-1 rounded-full text-sm font-semibold">73.2</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-stone-50 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-emerald-900 mb-3">Key Findings:</h4>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-emerald-900 mr-2 mt-1"></i>
+                            <span>The "Mid-backswing → Top" phase shows the lowest score (24.7), indicating this transition needs the most improvement</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-emerald-900 mr-2 mt-1"></i>
+                            <span>The "Toe-up → Mid-backswing" phase has the highest score (91.7), showing strong consistency with professional timing</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-emerald-900 mr-2 mt-1"></i>
+                            <span>Overall temporal consistency varies significantly across phases, suggesting targeted improvement opportunities</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 card-hover">
+                    <h3 class="text-2xl font-bold text-emerald-900 mb-4 flex items-center">
+                        <i class="fas fa-video mr-3"></i>
+                        Swing Analysis
+                    </h3>
+                    <p class="text-lg leading-relaxed text-gray-700 mb-4">
+                        Complete swing breakdown with annotations showing key phases and analysis points throughout the swing sequence.
+                    </p>
+                    <div class="bg-stone-50 rounded-lg overflow-hidden">
+                        <img src="media/swing_analysis.png" alt="Complete swing analysis with annotations" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 card-hover">
+                    <h3 class="text-2xl font-bold text-emerald-900 mb-4 flex items-center">
+                        <i class="fas fa-chart-pie mr-3"></i>
+                        Comprehensive Analysis
+                    </h3>
+                    <p class="text-lg leading-relaxed text-gray-700 mb-4">
+                        The complete analysis combines both temporal and spatial metrics to provide a holistic view of swing performance, including tempo scores, spatial alignment, and personalized improvement recommendations.
+                    </p>
+                    <div class="bg-stone-50 rounded-lg overflow-hidden">
+                        <img src="media/comprehensive_analysis.png" alt="Comprehensive swing analysis combining temporal and spatial metrics" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-emerald-50 to-green-50 rounded-xl shadow-lg p-8 md:p-10 card-hover border-2 border-emerald-200">
+                <h3 class="text-2xl font-bold text-emerald-900 mb-4 flex items-center">
+                    <i class="fas fa-road mr-3"></i>
+                    Future Work
+                </h3>
+                <p class="text-lg leading-relaxed text-gray-700">
+                    The spatial analysis model using MediaPipe is currently in development. Once complete, it will provide kinematic quality assessment to complement the temporal analysis, offering users comprehensive feedback on both swing timing and form. A visual interface is also planned to display analysis results in an intuitive, actionable format.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="references" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-emerald-900 mb-12 text-center">
+                <i class="fas fa-book mr-3"></i>
+                References
+            </h2>
+            
+            <div class="bg-stone-100 rounded-xl p-8 shadow-md">
+                <ol class="space-y-4 text-gray-700">
+                    <li class="flex items-start">
+                        <span class="font-semibold text-emerald-900 mr-3 mt-1">1.</span>
+                        <div>
+                            <p class="leading-relaxed">
+                                Gehrig, N., Lepetit, V., & Fua, P. (2003). Visual golf club tracking for enhanced swing analysis. <em>Proceedings of the British Machine Vision Conference (BMVC)</em>, 1–10. 
+                                <a href="https://www.commsp.ee.ic.ac.uk/~ng1/pdf/gehrig-et-al-bmvc03.pdf" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:text-emerald-900 underline">https://www.commsp.ee.ic.ac.uk/~ng1/pdf/gehrig-et-al-bmvc03.pdf</a>
+                            </p>
+                        </div>
+                    </li>
+                    
+                    <li class="flex items-start">
+                        <span class="font-semibold text-emerald-900 mr-3 mt-1">2.</span>
+                        <div>
+                            <p class="leading-relaxed">
+                                Jung, S., Hong, S., Jeong, J., Jeong, S., Choi, J., Kim, H., & Lee, W. (2025). CaddieSet: A golf swing dataset with human joint features and ball information. <em>arXiv</em>. 
+                                <a href="https://arxiv.org/abs/2508.20491" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:text-emerald-900 underline">https://arxiv.org/abs/2508.20491</a>
+                            </p>
+                        </div>
+                    </li>
+                    
+                    <li class="flex items-start">
+                        <span class="font-semibold text-emerald-900 mr-3 mt-1">3.</span>
+                        <div>
+                            <p class="leading-relaxed">
+                                Lee, S.-S., Choi, J.-H., Byun, J., & Hwang, K.-I. (2025). Dynamic golf swing analysis framework based on efficient similarity assessment. <em>Sensors</em>, 25(22), 7073. 
+                                <a href="https://doi.org/10.3390/s25227073" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:text-emerald-900 underline">https://doi.org/10.3390/s25227073</a>
+                            </p>
+                        </div>
+                    </li>
+                    
+                    <li class="flex items-start">
+                        <span class="font-semibold text-emerald-900 mr-3 mt-1">4.</span>
+                        <div>
+                            <p class="leading-relaxed">
+                                Patil, R., Nimbalkar, Y., Chavan, S., & Mahajan, A. (2023). Golf swing analysis using computer vision. <em>International Journal for Research in Applied Science & Engineering Technology (IJRASET)</em>, 11(V), 3700–3704. 
+                                <a href="https://doi.org/10.22214/ijraset.2023.53205" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:text-emerald-900 underline">https://doi.org/10.22214/ijraset.2023.53205</a>
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-emerald-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="mb-6">
+                <i class="fas fa-golf-ball text-4xl mb-4"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">Joseph Tufano</h3>
+            <p class="text-green-200 text-lg">CS566 - Computer Vision</p>
+            <div class="mt-8 pt-8 border-t border-emerald-800">
+                <p class="text-green-300 mb-2">
+                    <i class="fas fa-graduation-cap mr-2"></i>
+                    IntelliSwing - AI-Powered Golf Swing Analysis
+                </p>
+                <p class="text-green-400 text-sm">
+                    Temporal & Spatial Computer Vision
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
